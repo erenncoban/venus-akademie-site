@@ -1,0 +1,7 @@
+---
+# cPanel Git dağıtımı: bu deponun site dosyaları deneme adresine (yeni.venusakademie.com) kopyalanır.
+# Asıl alan adına geçerken DEPLOYPATH public_html/ yapılır.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/venusberil/public_html/yeni/
+    - /bin/cp -R aile-birlesimi-almanca-a1 almanca-sinav-hazirlik almanya-sartli-kabul-almanca assets blog calisma-dosyalari de en iletisim ingilizce-kursu online-almanca-kursu venusyenler yks-ile-almanyada-universite 404.html apple-touch-icon.png favicon.ico favicon.svg index.html robots.txt sitemap.xml .htaccess $DEPLOYPATH

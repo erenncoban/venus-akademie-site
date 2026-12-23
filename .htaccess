@@ -1,0 +1,79 @@
+# Venus Akademie: yönlendirmeler, hata sayfası, güvenlik başlıkları (build.js üretir)
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+
+# deneme adresi (yeni.venusakademie.com gibi) aramalarda çıkmasın; yalnız asıl alan adı dizine açıktır
+<IfModule mod_setenvif.c>
+SetEnvIfNoCase Host ^(www\.)?venusakademie\.com$ VENUS_ASIL
+<IfModule mod_headers.c>
+Header always set X-Robots-Tag "noindex, nofollow" env=!VENUS_ASIL
+</IfModule>
+</IfModule>
+ErrorDocument 404 /404.html
+ErrorDocument 410 /404.html
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# yalnız gerçek alan adında https + www'ye yönlendir (geçici deneme adresini etkilemez)
+RewriteCond %{HTTP_HOST} ^venusakademie\.com$ [NC]
+RewriteRule ^ https://www.venusakademie.com%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\.venusakademie\.com$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://www.venusakademie.com%{REQUEST_URI} [R=301,L]
+
+# tek adres: /index.html yerine klasör adresi
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?]
+RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
+
+# --- eski Wix sitesi (en az bir yıl kalsın) ---
+RewriteRule ^post/modal-verben/?$ /blog/almanca-modal-fiiller-modalverben/ [R=301,L]
+RewriteRule ^post/reflexive-verben/?$ /blog/almanca-donuslu-fiiller-reflexive-verben/ [R=301,L]
+RewriteRule ^post/das-perfekt/?$ /blog/almanca-perfekt-gecmis-zaman/ [R=301,L]
+RewriteRule ^post/haben-und-sein-im-präsens/?$ /blog/almanca-haben-ve-sein-cekimi/ [R=301,L]
+RewriteRule ^post/zab-belgesi-ve-di-ploma-denkli-gi-arasindaki-fark-nedi-r/?$ /blog/zab-belgesi-diploma-denkligi-farki/ [R=301,L]
+RewriteRule ^post/ösd-mi-kolay-yoksa-goethe-mi/?$ /blog/osd-mi-goethe-mi/ [R=301,L]
+RewriteRule ^post/hangi-öğrenme-ti-pi-ne-sahi-psi-ni-z/?$ /blog/hangi-ogrenme-tipine-sahipsiniz/ [R=301,L]
+RewriteRule ^post/ne-kadar-sürede-dil-öğrenilir/?$ /blog/ne-kadar-surede-dil-ogrenilir/ [R=301,L]
+RewriteRule ^post/anliyorum-ama-konuşamiyorum/?$ /blog/almanca-anliyorum-ama-konusamiyorum/ [R=301,L]
+RewriteRule ^post/book-worm-how-to-find-the-resources-you-need/?$ /blog/konusma-kuluplerinin-faydalari/ [R=301,L]
+RewriteRule ^post/the-5-key-benefits-of-learning-in-groups/?$ /blog/grup-derslerinin-faydalari/ [R=301,L]
+RewriteRule ^post/10-reasons-why-participation-is-essential-to-learning/?$ /blog/derse-katilimin-onemi/ [R=301,L]
+RewriteRule ^blog/categories/ /blog/ [R=301,L]
+RewriteRule ^blog-feed\.xml$ /blog/ [R=301,L]
+RewriteRule ^plans-pricing/?$ /online-almanca-kursu/ [R=301,L]
+RewriteRule ^service-page/almanca-online-grup-dersi/?$ /online-almanca-kursu/ [R=301,L]
+RewriteRule ^service-page/özel-ders/?$ /iletisim/ [R=301,L]
+RewriteRule ^book-online/?$ /iletisim/ [R=301,L]
+RewriteRule ^members/?$ /calisma-dosyalari/ [R=301,L]
+# İngilizce kursu
+RewriteRule ^venusacademyenglish/?$ /ingilizce-kursu/ [R=301,L]
+RewriteRule ^service-page/ingilizce-online-grup-dersi/?$ /ingilizce-kursu/ [R=301,L]
+# karşılığı olmayanlar: örnek mağaza ürünleri, boş sayfa, spam dolu grup forumu
+RewriteRule ^(shop|product-page|groups|group|challenges|challenge-page|boş-sayfa)(/|$) - [G,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set X-Frame-Options "SAMEORIGIN"
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "\.(woff2|webp|jpg|png|ico|svg)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+<FilesMatch "^site\.(css|js)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+AddType font/woff2 .woff2
+AddType image/webp .webp
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml application/xml text/xml
+</IfModule>
