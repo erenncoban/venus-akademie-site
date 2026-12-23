@@ -1,7 +1,6 @@
 ---
-# cPanel Git dağıtımı: site/ içeriği deneme adresine (yeni.venusakademie.com) kopyalanır.
-# Asıl alan adına geçerken DEPLOYPATH public_html/ yapılır. Depo klasörü (.git) web'e açılmaz.
+# cPanel Git dağıtımı: site/ içeriği venusakademie.com web klasörüne (public_html) kopyalanır.
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/venusberil/public_html/yeni/
+    - export DEPLOYPATH=/home/venusberil/public_html/
     - /bin/cp -R site/. $DEPLOYPATH
